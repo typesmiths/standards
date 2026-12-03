@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0
+
+- Minor ([code](rules/code.md#the-environment), [do's and don'ts](rules/dos-and-donts.md)): never ship dev-only auth bypasses, debug routes, local seeders, or hardcoded secret fallbacks in production code behind `NODE_ENV` checks. Isolate dev-only routes and seeders in an unpackaged dev host/entrypoint statically forbidden from production imports, swap dev-vs-prod delivery behind an interface at the composition root, never log or return credentials or one-time codes in production, and fail startup if a required secret is missing.
+
 ## 0.5.0
 
 - Minor ([modules](rules/modules.md#model-the-real-world-process), [do's and don'ts](rules/dos-and-donts.md)): model the real-world process. Code describes how the business works (who owns what, who decides, what happens next), not how the database, an exchange or a blockchain works. Infrastructure is a tool underneath, behind interfaces the domain defines; don't code to the database. This is the rule the others serve.
