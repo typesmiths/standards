@@ -57,9 +57,9 @@ Functions do something; everything else is something.
 
 ## The environment
 
-- **Library and domain code never reads `process.env`.** The entry point or a config source reads the environment once and passes values in. Code that needs to know whether it runs in development takes that as a constructor argument.
-- **No test-only or CI-only branches** in product code, and no side effects on import.
-- **Secrets come from the process environment or a secret store**, never from a committed or local file, and are never printed or logged.
+- **Library and domain code never reads `process.env`.** The entry point or a config source reads the environment once and passes values in. Behaviour that differs between local development and production (such as email delivery versus console logging) is swapped through an interface at the composition root, not a `devMode` boolean flag.
+- **No dev-only, test-only, or CI-only branches in production code**, and no side effects on import. Never put auth bypasses (`/dev-sign-in`), debug endpoints, local seeders, or hardcoded secret fallbacks (`process.env.SECRET ?? "dev-secret"`) inside production controllers, services, or hosts — a missing or misconfigured `NODE_ENV` turns them on in production. Dev-only routes, seeders, and fake adapters live in a separate unpackaged dev host or dev-only entrypoint that production code statically cannot import or ship ([do and don't](dos-and-donts.md)).
+- **Secrets come from the process environment or a secret store**, never from a committed or local file, and are never printed, logged, or returned in HTTP responses (including one-time sign-in codes and session tokens). Missing required secrets fail startup rather than falling back to a default.
 
 ## Language
 
