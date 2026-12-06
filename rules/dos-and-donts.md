@@ -221,3 +221,39 @@ if (isSimulated(account.mode)) {
 	}
 }
 ```
+
+**Don't ship dev-only auth bypasses, debug routes, or fallback secrets in production code.** Runtime `NODE_ENV` checks fail open when an environment variable is unset or named differently (`staging`). Keep dev-only routes, seeders, and code loggers in an unpackaged dev host or entrypoint that production code never imports, and fail startup when a required secret is missing ([code](code.md#the-environment)).
+
+```ts
+// Do: production host fails closed and has zero dev routes; a separate unpackaged dev host layers dev-only routes and seeders.
+// projects/apps/club/host/src/main.ts
+const signingSecret = process.env.SIGN_IN_SECRET;
+if (!signingSecret) {
+	throw new Error("SIGN_IN_SECRET is required.");
+}
+const app = await new ClubAppFactory({ signingSecret }).create();
+
+// projects/dev/club.dev/src/main.ts (never packaged; forbidden from prod imports by lint/arch guard)
+const app = await new ClubAppFactory({
+	extraControllers: [DevAuthController],
+	seed: seedClubApp,
+	signingSecret: process.env.SIGN_IN_SECRET ?? "local-dev-secret",
+	codeDelivery: consoleCodeDelivery,
+}).create();
+
+// Don't: dev bypass and fallback secret shipped in production behind a runtime NODE_ENV check.
+const devMode = process.env.NODE_ENV !== "production";
+const signingSecret = process.env.SIGN_IN_SECRET ?? "local-dev-secret";
+
+@Controller({ prefix: "/auth" })
+export class AuthController {
+	@AllowAnonymous()
+	@Post("/dev-sign-in")
+	public devSignIn(body: DevSignInRequest) {
+		if (!this.settings.devMode) {
+			throw new SignInRefusedError();
+		}
+		return this.accounts.devSignIn(body.email);
+	}
+}
+```
