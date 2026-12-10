@@ -69,12 +69,12 @@ A project may add roles of its own (for example, `.venue.ts`). It lists them in 
 
 Organize an application's `src/` into four top-level buckets (the same layout used in `ledger`):
 
-| Bucket | Folder | Purpose |
-| --- | --- | --- |
-| Apps | `src/apps/` | Runnable/deployable hosts and composition roots (`web/`, `<app>.api/`). Only the composition root chooses live vs. local/in-memory adapters. |
-| Framework | `src/framework/` | Strictly domain-agnostic substrate (`kernel/`, `ui/`) that could move to `@decohere/*` with zero knowledge of the business domain. |
-| Core | `src/core/` | Shared, non-removable core domains deployed with the host (e.g. `auth/`, `shell/`), each split by role (`<core>.contracts/`, `<core>.domain/`, `<core>.api/`). |
-| Modules | `src/modules/` | Functional bounded contexts (`<module>/`), each split by role (`<module>.contracts/`, `<module>.domain/`, `<module>.api/`, `<module>.web/`). |
+| Bucket    | Folder           | Purpose                                                                                                                                                        |
+| --------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Apps      | `src/apps/`      | Runnable/deployable hosts and composition roots (`web/`, `<app>.api/`). Only the composition root chooses live vs. local/in-memory adapters.                   |
+| Framework | `src/framework/` | Strictly domain-agnostic substrate (`kernel/`, `ui/`) that could move to `@decohere/*` with zero knowledge of the business domain.                             |
+| Core      | `src/core/`      | Shared, non-removable core domains deployed with the host (e.g. `auth/`, `shell/`), each split by role (`<core>.contracts/`, `<core>.domain/`, `<core>.api/`). |
+| Modules   | `src/modules/`   | Functional bounded contexts (`<module>/`), each split by role (`<module>.contracts/`, `<module>.domain/`, `<module>.api/`, `<module>.web/`).                   |
 
 Example tree for a web app with one functional module (`projects`):
 
