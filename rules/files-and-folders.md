@@ -62,4 +62,69 @@ A project may add roles of its own (for example, `.venue.ts`). It lists them in 
 
 - **A package or module has one job.** A base package holds contracts; provider packages implement them. Only the composition root names a provider.
 - **Each module directory has a `README.md` and `design.svg` at its root**, symlinked to `docs/domain/<module>/` so docs live in one place and stay visible right beside the code.
-- **Dependencies run one way.** In an application, a module is split by role: `<module>.contracts` (interfaces, tokens, events and the shapes other modules and clients use), `<module>.domain` (everything that decides) and `<module>.api` (the edge: providers, controllers, migrations, handlers, the module's entry). `domain ← api → contracts`, and other modules import only `*.contracts`. More in [modules](modules.md).
+- **Dependencies run one way.** In an application, a module is split by role: `<module>.contracts` (interfaces, tokens, events and the shapes other modules and clients use), `<module>.domain` (everything that decides — imports no contract types or infrastructure SDKs), `<module>.api` (the edge: providers, adapters, controllers, migrations, handlers, the module's entry) and `<module>.web` (module pages and UI, importing only `*.contracts` and `framework/ui`). `domain ← api → contracts ← web`, and other modules import only `*.contracts`. More in [modules](modules.md).
+- **Never create an `infrastructure/` folder.** Storage, HTTP, and third-party adapters belong in `<module>.api/adapters/` (or `core/<domain>/<domain>.api/adapters/`).
+
+### Application layout (four buckets)
+
+Organize an application's `src/` into four top-level buckets (the same layout used in `ledger`):
+
+| Bucket | Folder | Purpose |
+| --- | --- | --- |
+| Apps | `src/apps/` | Runnable/deployable hosts and composition roots (`web/`, `<app>.api/`). Only the composition root chooses live vs. local/in-memory adapters. |
+| Framework | `src/framework/` | Strictly domain-agnostic substrate (`kernel/`, `ui/`) that could move to `@decohere/*` with zero knowledge of the business domain. |
+| Core | `src/core/` | Shared, non-removable core domains deployed with the host (e.g. `auth/`, `shell/`), each split by role (`<core>.contracts/`, `<core>.domain/`, `<core>.api/`). |
+| Modules | `src/modules/` | Functional bounded contexts (`<module>/`), each split by role (`<module>.contracts/`, `<module>.domain/`, `<module>.api/`, `<module>.web/`). |
+
+Example tree for a web app with one functional module (`projects`):
+
+```text
+src/
+  apps/
+    web/
+      App.svelte
+      main.ts                         # composition root: injects live or local adapters
+  framework/
+    ui/
+      theme/
+      Badge.svelte
+      index.ts
+  core/
+    auth/
+      auth.contracts/
+        auth.contract.ts
+        index.ts
+      auth.api/
+        adapters/
+          firebase-auth.adapter.ts
+          local-auth.adapter.ts
+        index.ts
+  modules/
+    projects/
+      README.md
+      design.svg
+      projects.contracts/
+        projects.contract.ts
+        index.ts
+      projects.domain/                # pure domain; zero contract or SDK imports
+        entities/
+          project.entity.ts
+          project.entity.spec.ts
+        values/
+          project-progress.value.ts
+        repositories/
+          project.repository.ts
+        index.ts
+      projects.api/                   # adapters + provider mapping domain <-> contracts
+        adapters/
+          firestore-project.repository.ts
+          local-project.repository.ts
+        providers/
+          projects.provider.ts
+        index.ts
+      projects.web/                   # pages & components; imports contracts + framework/ui
+        pages/
+          ProjectDashboard.svelte
+          ScheduleGrid.svelte
+        index.ts
+```
