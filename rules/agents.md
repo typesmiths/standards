@@ -16,7 +16,13 @@ How coding agents work in a repository so several sessions and the developer can
 ## Dev servers, ports and background processes
 
 - **The workspace's configured dev ports belong to the developer's terminal.** Never start, stop, kill, restart, or bind the project's configured API or web dev ports from an agent session: doing so steals or crashes the server the developer is watching.
+- **Run long-lived local services under hot reload, never a one-shot runner.** A project's local `dev` script for a Node service uses its hot-reloading server (`flux serve`, with the entry exporting `default app` and stateful streams or hubs implementing `Symbol.dispose` or `Symbol.asyncDispose` so ports and sockets close cleanly on reboot), while the web client runs under its bundler's dev server. Code edited or merged onto `main` then takes effect immediately without manual restarts; reserve one-shot runners (`flux run`) for CLI commands and ephemeral processes. Only workspace configuration edits (`package.json`, `tsconfig.json`, `.decohere.js`) require a manual restart.
 - **Never leave background daemons attached to an agent session.** Long-running servers left running after a turn hold ports and leave the session spinning. Boot HTTP servers on `port: 0` inside automated tests ([tests](tests.md)), or bind an OS-assigned ephemeral port (`trap … EXIT`) for one-shot CLI calls and tear it down before the command returns.
+
+## Debugging and runtime verification
+
+- **Inspect the running browser first on any UI, navigation or performance bug.** When the developer's local app is up, open it through browser DevTools before reading source files or `git log`: check Console exceptions, failed or slow Network requests, and click through the failing path live. Guessing from commits or probing HTTP endpoints from a shell script skips the reactive UI runtime, client auth and browser networking where UI bugs actually fail.
+- **Static checks do not prove reactive UI wiring works.** Typecheckers, template checkers and isolated unit tests pass even when a reactive effect loops infinitely on mount or a startup call fails with `403` in the browser. After changing stores, live subscriptions, routing or client startup, exercise the subscription inside a real reactive effect in a test ([UI](ui.md#tests-and-measures)) and verify in the live browser console across navigation that zero uncaught errors or failing background requests fire.
 
 ## Project guides and secrets
 
