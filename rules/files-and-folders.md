@@ -19,6 +19,7 @@ Each role means one thing. The names come from domain-driven design, ports and a
 | `.error.ts`         | one named error, ending in `Error`                                                                                                                                        | `optimistic-lock.error.ts`                        |
 | `.service.ts`       | a class with no identity of its own that does one job for one piece of work: mechanics or answers; or a hosted service, a running process with `start()` and `stop()`     | `trading.service.ts`                              |
 | `.repository.ts`    | stores and loads one aggregate. An implementation is named for how it stores: `typeorm-order.repository.ts`                                                               | `order.repository.ts`                             |
+| `.store.ts`         | in `<module>.web/state/` only: a module's client state, the one place its pages reach its contract ([UI](ui.md#pages-stores-and-components))                              | `projects.store.ts`                               |
 | `.policy.ts`        | one interchangeable domain rule or algorithm implementing a shared policy base or interface                                                                               | `carry-algorithm.policy.ts`                       |
 | `.strategy.ts`      | one of several interchangeable ways to do the same job in a Strategy pattern                                                                                              | `retry-backoff.strategy.ts`                       |
 | `.state.ts`         | one state of a State pattern                                                                                                                                              | `holding.state.ts`                                |
@@ -49,7 +50,22 @@ Each role means one thing. The names come from domain-driven design, ports and a
 
 A project may add roles of its own (for example, `.venue.ts`). It lists them in its own guide before using them.
 
-**Never:** `utils`, `helpers`, `common`, `shared`, `misc`, `lib-*`, `.types.ts`, `.store.ts`, `.calc.ts`, a bare `const.ts`, or a verb (`reconcile.ts`). A type lives beside the thing it describes. A store is a repository. A calculation is a method on what it calculates about.
+**Never:** `utils`, `helpers`, `common`, `shared`, `misc`, `lib-*`, `.types.ts`, `.store.ts` outside a `*.web` `state/` folder, `.calc.ts`, a bare `const.ts`, or a verb (`reconcile.ts`). A type lives beside the thing it describes. On the server, a store is a repository. A calculation is a method on what it calculates about.
+
+### Components
+
+A UI component's file is named the way its UI framework expects, in PascalCase: `<Thing><Role>`, such as `TaskDetailDialog.svelte` or `InvoiceTableView.tsx`. The role says what kind of part it is:
+
+| Role      | Is                                                            | Example                   |
+| --------- | ------------------------------------------------------------- | ------------------------- |
+| `Page`    | the screen for one route; reads its module's store            | `MyTasksPage.svelte`      |
+| `Panel`   | a side or bottom panel showing one thing                      | `MenuItemPanel.svelte`    |
+| `Dialog`  | a modal the user finishes or cancels                          | `ConfirmDialog.svelte`    |
+| `View`    | one way of showing a collection: a table, a calendar, a board | `TasksTableView.svelte`   |
+| `Section` | one part of a larger component, such as a dialog's tab        | `TaskNotesSection.svelte` |
+| `Field`   | one input with its label and message                          | `MoneyField.svelte`       |
+
+A component with no role is a framework primitive (`Button`, `Badge`, `DataGrid`). A store file takes the extension its UI framework needs for reactive code (`projects.store.svelte.ts`). Where a component sits says the rest: `pages/` or `components/` in a `<module>.web`, or a kind folder in `framework/ui` ([UI](ui.md)).
 
 ## Folders
 
