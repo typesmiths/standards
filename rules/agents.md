@@ -1,0 +1,24 @@
+# Agents
+
+How coding agents work in a repository so several sessions and the developer can share one machine without stepping on each other's branches, dev servers or deployments.
+
+## Worktrees and the manager chat
+
+- **Isolate multi-file and parallel tasks in `.worktrees/<name>`.** Unless the developer asks a session to work directly in the root `main` checkout, cut a git worktree off `main` (`git worktree add -b feat/<name> .worktrees/<name> main` or `fix/<name>`). `.worktrees/` is gitignored and Node resolves the root workspace's `node_modules` by walking up parent directories, so never run a separate package install inside a worktree. Exclude `.worktrees/**` from root test and lint configs so root runs don't scan worktrees twice.
+- **Stay inside the worktree and hand off to merge.** Once a task starts in `.worktrees/<name>`, keep every edit, check and commit inside that worktree on its branch. Never edit files in the root `main` checkout, run `git merge`, `git checkout` or `git stash` there, delete the worktree, or push: the developer or a central manager chat may have uncommitted edits in `main`. Stop after committing on the branch and report the branch name, worktree path, commit hash, and whether any local server needs a restart, so the manager chat can merge it.
+- **Don't rerun checks after a fast-forward merge.** When the manager chat merges a verified worktree branch into a clean `main` that hasn't moved, run `git merge --ff-only <branch>` and remove the worktree and branch. Do not rerun typechecks, lint or tests after `--ff-only`: the tree is byte-for-byte identical to what passed in the worktree. Only rerun checks on `main` when `main` moved and required a rebase or three-way merge.
+
+## Local verification and deployment
+
+- **Stop before `git push` so the developer can verify locally.** Committing or merging into local `main` is not permission to push: pushing `main` triggers CI and deploys to shared or live environments. Leave the merged commit on local `main`, note if any non-reloading local process needs a restart, and wait until the developer verifies locally and asks to push.
+- **Deploy through CI, never from an agent shell.** Never run manual deploy or publish commands locally unless the developer explicitly asks for an emergency local deploy. Pushing verified commits lets CI run the full suite, build from a clean checkout, and deploy with provenance.
+
+## Dev servers, ports and background processes
+
+- **The workspace's configured dev ports belong to the developer's terminal.** Never start, stop, kill, restart, or bind the project's configured API or web dev ports from an agent session: doing so steals or crashes the server the developer is watching.
+- **Never leave background daemons attached to an agent session.** Long-running servers left running after a turn hold ports and leave the session spinning. Boot HTTP servers on `port: 0` inside automated tests ([tests](tests.md)), or bind an OS-assigned ephemeral port (`trap … EXIT`) for one-shot CLI calls and tear it down before the command returns.
+
+## Project guides and secrets
+
+- **Keep the project's own guide thin.** `AGENTS.md` (and any on-demand skills under `.agents/skills/`) lists only what is particular to that project — its domain facts, commands and deliberate deviations — and links to `docs/standards` (`pnpm exec standards link`) for shared rules so copies never drift. Load only the skill or doc the task needs.
+- **Never print, log, echo or commit credentials.** Secrets, tokens, service-account keys and local credential files stay out of terminal output, chat transcripts and commit history ([code](code.md#the-environment)).
