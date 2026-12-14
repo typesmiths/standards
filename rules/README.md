@@ -10,6 +10,7 @@ Read in this order before changing code in a project that follows them:
 4. [UI](ui.md): a web client cut into the same modules; thin pages, one store per module, the domain deciding, modules meeting in the shell.
 5. [Tests](tests.md): beside the code, through the public face, stand-ins and shared cases.
 6. [Changing existing code](changing-code.md): how a project that doesn't follow the rules yet gets there.
+7. [Agents](agents.md): worktrees and manager-chat merges, local verification before push, dev port ownership, CI deploys, thin project guides.
 
 Then copy from [samples](samples.md) and check your change against the [do's and don'ts](dos-and-donts.md).
 

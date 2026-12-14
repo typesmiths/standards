@@ -21,7 +21,9 @@ The same split as a controller, a provider and the domain.
 - **A page is thin, like a controller.** It reads its module's store, lays out components, and passes what the user asks for to the store. It doesn't fetch, map or decide.
 - **Each module has one store**, the UI's provider: the one place that calls the module's contract, maps DTOs to what its pages show, and keeps loading, saving and errors. It sends writes one at a time per aggregate and rolls back the ones that fail. The shell provides it once and pages take it from context. It is never handed down as props through layers, and its writes are never handlers in the shell: then every feature edits the shell and every page in between.
 - **A component does one job.** It shows what it is given and reports what the user does, through events or callbacks. A component that reads a store is a page or a panel.
-- **Edits to several fields save once.** A form or panel keeps a local draft and sends one request when the user saves, not one per field.
+- **Edits to several fields save once.** A form or panel keeps a local draft and sends one request when the user saves, not one per field. Editable dialogs and drawers pin one consistent save bar (`Unsaved changes` and `Save`), keeping destructive actions inside an overflow menu rather than naked beside `Save`.
+- **One busy indicator at the shell, never one per button.** Track in-flight contract writes once at the composition root (with a short delay so fast calls don't flash, and a brief minimum hold once shown) to drive one shell-level busy overlay that blocks duplicate clicks. Pages and components never hand-roll custom loading flags or spinners for routine writes.
+- **Pages retain only the live topics they show.** When the UI subscribes to live server events (such as SSE), each mounted page retains the topics it renders through its module's store over one multiplexed connection per tab, patching the store in place from domain deltas and buffering incoming deltas while writes are in flight. Every subscribed scope — including an empty one — emits an initial snapshot or empty acknowledgement so loading skeletons never stall. Because a cached snapshot can replay synchronously when a page's reactive effect subscribes, the store wraps subscription setup and event application outside reactive tracking (untracked) so the page's effect tracks only its route inputs, never the store state it reads and mutates — otherwise mutating the store re-triggers the effect in an infinite unsubscribe/resubscribe loop.
 
 ```ts
 // Do: the page asks its store; the store owns the call, the mapping and the rollback
@@ -46,5 +48,5 @@ localTasks = localTasks.map((t) => (t.id === task.id ? { ...t, completed: true }
 
 ## Tests and measures
 
-- **Test a store [sociably](tests.md)** against a fake of its contract, a component's display logic in fast component tests, and the browser only for layout and navigation.
+- **Test a store [sociably](tests.md)** against a fake of its contract — including retaining a topic inside a real reactive effect root when the fake replays a cached snapshot synchronously, so effect-tracking loops are caught in milliseconds — a component's display logic in fast component tests, and the browser only for layout and navigation.
 - **Count the UI's breaks** as you count the code's ([changing code](changing-code.md)): components over the project's size limit, `*.web` imports of a `*.domain` or `*.api`, one module's `.web` importing another's, and raw colours in styles. CI fails when a count rises.
