@@ -1,0 +1,50 @@
+# UI
+
+How a web client is built so it grows the way the backend does: cut into the same modules, with dependencies running one way, thin edges, and one owner per fact. Everything in [modules](modules.md) applies; this page says what it means for pages and components.
+
+## Where UI code lives
+
+- **A module's UI is its `<module>.web`** ([files and folders](files-and-folders.md#packages-and-modules)), laid out by kind: `pages/`, `components/`, `state/` (only the kinds it has). It imports contracts (its own module's and others') and `framework/ui`. It never imports a `*.domain` or a `*.api`, its own or another's. A page reaches its module the way every other caller does, through the contract ([modules](modules.md#inside-a-module)), so when the module moves behind HTTP nothing in the UI changes.
+- **The app is the shell and the composition root.** `apps/web` chooses each contract's binding (an HTTP client, or a local one for development), provides each module's store, mounts the router and draws the navigation. It holds no feature's logic, state or handlers. Each module's `index.ts` exports what the shell mounts: its routes, its navigation entries and its store. Adding a feature then changes its module, not the shell.
+- **`framework/ui` knows nothing about the business or the app.** It has no domain words, no app's class names, and no import from a module or an app, so it could move to its own package unchanged. Once it holds several things of one kind, it is split by kind (`primitives/`, `layout/`, `overlays/`, `data/`, `forms/`, `routing/`, `motion/`, `theme/`), each folder with an `index.ts`, as for any [folder](files-and-folders.md#folders).
+
+## The domain decides; the UI shows
+
+- **The UI decides nothing the business owns.** A margin, a due date, whether a task is blocked: the domain works it out and the contract's DTO carries it, and the page formats and shows it. A rule worked out in the browser as well is a second copy of it, and the API's other callers (another module, an agent, a script) then get a different answer from the page.
+- **What the UI owns is the screen:** what is open, selected, sorted or filtered, drafts not yet saved, and checks on the shape of an input (filled in, a number). Business checks belong to the domain ([modules](modules.md#how-modules-meet)).
+- **An optimistic update is a guess.** The page may show the expected result at once, but the server's answer replaces it, and a failure rolls it back.
+
+## Pages, stores and components
+
+The same split as a controller, a provider and the domain.
+
+- **A page is thin, like a controller.** It reads its module's store, lays out components, and passes what the user asks for to the store. It doesn't fetch, map or decide.
+- **Each module has one store**, the UI's provider: the one place that calls the module's contract, maps DTOs to what its pages show, and keeps loading, saving and errors. It sends writes one at a time per aggregate and rolls back the ones that fail. The shell provides it once and pages take it from context. It is never handed down as props through layers, and its writes are never handlers in the shell: then every feature edits the shell and every page in between.
+- **A component does one job.** It shows what it is given and reports what the user does, through events or callbacks. A component that reads a store is a page or a panel.
+- **Edits to several fields save once.** A form or panel keeps a local draft and sends one request when the user saves, not one per field.
+
+```ts
+// Do: the page asks its store; the store owns the call, the mapping and the rollback
+const tasks = useTasksStore();
+tasks.complete(task.id);
+
+// Don't: the page calls the contract and patches its own copy of the data
+await projects.updateTask(projectId, task.id, { completed: true });
+localTasks = localTasks.map((t) => (t.id === task.id ? { ...t, completed: true } : t));
+```
+
+## One component per job
+
+- **Name a component for its thing and its role** ([files and folders](files-and-folders.md#components)).
+- **Split a component when it does more than one job.** A dialog with tabs is a frame plus one component per tab; a page with a table and a side panel is three components. Size is the warning sign: past a few hundred lines a component holds several jobs, and changing one risks the others. A project sets its limit in its own guide.
+- **A component styles its own layout, nothing more.** A look that two components need (a form field, a section heading, a row of figures) becomes a `framework/ui` component or a theme class. Colours, sizes and spacing come from the theme's tokens, never a raw value. A style block longer than its markup is rebuilding a missing part of the framework.
+
+## Modules meet in the shell
+
+- **A module never imports another module's `.web`.** When a page shows something another module owns (a document inside a task), it leaves a named slot, a prop that takes a component or a snippet, and the shell fills it with the owner's component. As with contracts, the page knows what it shows but not who draws it, and replacing a module changes only the shell.
+- **A store asks another module through that module's contract**, injected by the shell, the way a domain uses a [port](modules.md#how-modules-meet).
+
+## Tests and measures
+
+- **Test a store [sociably](tests.md)** against a fake of its contract, a component's display logic in fast component tests, and the browser only for layout and navigation.
+- **Count the UI's breaks** as you count the code's ([changing code](changing-code.md)): components over the project's size limit, `*.web` imports of a `*.domain` or `*.api`, one module's `.web` importing another's, and raw colours in styles. CI fails when a count rises.

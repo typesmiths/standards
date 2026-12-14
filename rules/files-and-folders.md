@@ -19,6 +19,7 @@ Each role means one thing. The names come from domain-driven design, ports and a
 | `.error.ts`         | one named error, ending in `Error`                                                                                                                                        | `optimistic-lock.error.ts`                        |
 | `.service.ts`       | a class with no identity of its own that does one job for one piece of work: mechanics or answers; or a hosted service, a running process with `start()` and `stop()`     | `trading.service.ts`                              |
 | `.repository.ts`    | stores and loads one aggregate. An implementation is named for how it stores: `typeorm-order.repository.ts`                                                               | `order.repository.ts`                             |
+| `.store.ts`         | in `<module>.web/state/` only: a module's client state, the one place its pages reach its contract ([UI](ui.md#pages-stores-and-components))                              | `projects.store.ts`                               |
 | `.policy.ts`        | one interchangeable domain rule or algorithm implementing a shared policy base or interface                                                                               | `carry-algorithm.policy.ts`                       |
 | `.strategy.ts`      | one of several interchangeable ways to do the same job in a Strategy pattern                                                                                              | `retry-backoff.strategy.ts`                       |
 | `.state.ts`         | one state of a State pattern                                                                                                                                              | `holding.state.ts`                                |
@@ -49,7 +50,22 @@ Each role means one thing. The names come from domain-driven design, ports and a
 
 A project may add roles of its own (for example, `.venue.ts`). It lists them in its own guide before using them.
 
-**Never:** `utils`, `helpers`, `common`, `shared`, `misc`, `lib-*`, `.types.ts`, `.store.ts`, `.calc.ts`, a bare `const.ts`, or a verb (`reconcile.ts`). A type lives beside the thing it describes. A store is a repository. A calculation is a method on what it calculates about.
+**Never:** `utils`, `helpers`, `common`, `shared`, `misc`, `lib-*`, `.types.ts`, `.store.ts` outside a `*.web` `state/` folder, `.calc.ts`, a bare `const.ts`, or a verb (`reconcile.ts`). A type lives beside the thing it describes. On the server, a store is a repository. A calculation is a method on what it calculates about.
+
+### Components
+
+A UI component's file is named the way its UI framework expects, in PascalCase: `<Thing><Role>`, such as `TaskDetailDialog.svelte` or `InvoiceTableView.tsx`. The role says what kind of part it is:
+
+| Role      | Is                                                            | Example                   |
+| --------- | ------------------------------------------------------------- | ------------------------- |
+| `Page`    | the screen for one route; reads its module's store            | `MyTasksPage.svelte`      |
+| `Panel`   | a side or bottom panel showing one thing                      | `MenuItemPanel.svelte`    |
+| `Dialog`  | a modal the user finishes or cancels                          | `ConfirmDialog.svelte`    |
+| `View`    | one way of showing a collection: a table, a calendar, a board | `TasksTableView.svelte`   |
+| `Section` | one part of a larger component, such as a dialog's tab        | `TaskNotesSection.svelte` |
+| `Field`   | one input with its label and message                          | `MoneyField.svelte`       |
+
+A component with no role is a framework primitive (`Button`, `Badge`, `DataGrid`). A store file takes the extension its UI framework needs for reactive code (`projects.store.svelte.ts`). Where a component sits says the rest: `pages/` or `components/` in a `<module>.web`, or a kind folder in `framework/ui` ([UI](ui.md)).
 
 ## Folders
 
@@ -62,4 +78,69 @@ A project may add roles of its own (for example, `.venue.ts`). It lists them in 
 
 - **A package or module has one job.** A base package holds contracts; provider packages implement them. Only the composition root names a provider.
 - **Each module directory has a `README.md` and `design.svg` at its root**, symlinked to `docs/domain/<module>/` so docs live in one place and stay visible right beside the code.
-- **Dependencies run one way.** In an application, a module is split by role: `<module>.contracts` (interfaces, tokens, events and the shapes other modules and clients use), `<module>.domain` (everything that decides) and `<module>.api` (the edge: providers, controllers, migrations, handlers, the module's entry). `domain ← api → contracts`, and other modules import only `*.contracts`. More in [modules](modules.md).
+- **Dependencies run one way.** In an application, a module is split by role: `<module>.contracts` (interfaces, tokens, events and the shapes other modules and clients use), `<module>.domain` (everything that decides — imports no contract types or infrastructure SDKs), `<module>.api` (the edge: providers, adapters, controllers, migrations, handlers, the module's entry) and `<module>.web` (module pages and UI, importing only `*.contracts` and `framework/ui`). `domain ← api → contracts ← web`, and other modules import only `*.contracts`. More in [modules](modules.md).
+- **Never create an `infrastructure/` folder.** Storage, HTTP, and third-party adapters belong in `<module>.api/adapters/` (or `core/<domain>/<domain>.api/adapters/`).
+
+### Application layout (four buckets)
+
+Organize an application's `src/` into four top-level buckets (the same layout used in `ledger`):
+
+| Bucket    | Folder           | Purpose                                                                                                                                                        |
+| --------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Apps      | `src/apps/`      | Runnable/deployable hosts and composition roots (`web/`, `<app>.api/`). Only the composition root chooses live vs. local/in-memory adapters.                   |
+| Framework | `src/framework/` | Strictly domain-agnostic substrate (`kernel/`, `ui/`) that could move to `@decohere/*` with zero knowledge of the business domain.                             |
+| Core      | `src/core/`      | Shared, non-removable core domains deployed with the host (e.g. `auth/`, `shell/`), each split by role (`<core>.contracts/`, `<core>.domain/`, `<core>.api/`). |
+| Modules   | `src/modules/`   | Functional bounded contexts (`<module>/`), each split by role (`<module>.contracts/`, `<module>.domain/`, `<module>.api/`, `<module>.web/`).                   |
+
+Example tree for a web app with one functional module (`projects`):
+
+```text
+src/
+  apps/
+    web/
+      App.svelte
+      main.ts                         # composition root: injects live or local adapters
+  framework/
+    ui/
+      theme/
+      Badge.svelte
+      index.ts
+  core/
+    auth/
+      auth.contracts/
+        auth.contract.ts
+        index.ts
+      auth.api/
+        adapters/
+          firebase-auth.adapter.ts
+          local-auth.adapter.ts
+        index.ts
+  modules/
+    projects/
+      README.md
+      design.svg
+      projects.contracts/
+        projects.contract.ts
+        index.ts
+      projects.domain/                # pure domain; zero contract or SDK imports
+        entities/
+          project.entity.ts
+          project.entity.spec.ts
+        values/
+          project-progress.value.ts
+        repositories/
+          project.repository.ts
+        index.ts
+      projects.api/                   # adapters + provider mapping domain <-> contracts
+        adapters/
+          firestore-project.repository.ts
+          local-project.repository.ts
+        providers/
+          projects.provider.ts
+        index.ts
+      projects.web/                   # pages & components; imports contracts + framework/ui
+        pages/
+          ProjectDashboard.svelte
+          ScheduleGrid.svelte
+        index.ts
+```
