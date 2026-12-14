@@ -9,8 +9,10 @@
   },
   "type": "module",
   "files": [
+    "agents",
     "bin",
     "rules",
+    "skills",
     "README.md",
     "CHANGELOG.md"
   ],

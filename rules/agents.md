@@ -4,7 +4,7 @@ How coding agents work in a repository so changes iterate in seconds and several
 
 ## Fast iteration loop (no exceptions)
 
-- **The loop is code → test → code → test, then lint and typecheck once at the end.** Never run workspace-wide `typecheck`, `svelte-check` or linters after each edit. Linting and typechecking guard edge cases before commit; they do not make the feature work, and running 30–60 second checks mid-loop destroys iteration speed. Make the change, prove it works with fast targeted tests, iterate until the behaviour is right, and run lint and typecheck **once** before committing.
+- **The loop is code → test → code → test, then lint and typecheck once at the end.** Never run workspace-wide typecheckers, template checkers or linters after each edit. Linting and typechecking guard edge cases before commit; they do not make the feature work, and running slow full-workspace checks mid-loop destroys iteration speed. Make the change, prove it works with fast targeted tests, iterate until the behaviour is right, and run lint and typecheck **once** before committing.
 - **Stay inside the target module and let Vitest watch what changed.** Codebases are split into bounded modules ([modules](modules.md)): read and edit only the module your task touches, never the whole repository. Keep one test watcher running (`vitest --watch --changed`, [tests](tests.md)) — or run only the touched spec during iteration — so feedback arrives in milliseconds; check for broader test regressions once at the end.
 - **Read once and stay strictly in scope.** Never re-read files, PRs or CI configs you already read or don't need, and never bundle unrequested refactors or side merges into a turn.
 
