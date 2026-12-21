@@ -18,6 +18,9 @@ How coding agents work in a repository so changes iterate in seconds and several
 
 - **Stop before `git push` so the developer can verify locally.** Committing or merging into local `main` is not permission to push: pushing `main` triggers CI and deploys to shared or live environments. Leave the merged commit on local `main`, note if any non-reloading local process needs a restart, and wait until the developer verifies locally and asks to push.
 - **Deploy through CI, never from an agent shell.** Never run manual deploy or publish commands locally unless the developer explicitly asks for an emergency local deploy. Pushing verified commits lets CI run the full suite, build from a clean checkout, and deploy with provenance.
+- **Prove the destination before loading fixtures.** A local server can use live credentials. Require an explicit disposable target, reject ambiguous configuration and check every affected dataset for conflicts before the first write. Exercise the refusal path without contacting a real service.
+- **Release files that run together as a set.** Bind a cached shell to matching assets and modules. Keep its dependencies available until it can update. Test the old client after publishing a new build locally, including the case where an older asset disappears.
+- **Plan partial deployments from a known successful release.** Failed, skipped or cancelled runs can leave earlier work undeployed. Include those changes or use a complete build when the baseline is uncertain. Publish dependent clients only after the services they require succeed.
 
 ## Dev servers, ports and background processes
 
