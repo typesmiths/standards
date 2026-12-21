@@ -17,12 +17,13 @@ The rules every Typesmiths TypeScript project follows: classes with one job each
 2. **Point the project's agents at it.** In `AGENTS.md`, before the project's own rules:
 
    ```markdown
-   Before changing code, read the shared rules in `node_modules/@decohere/standards/rules/README.md`,
-   in the order it gives. This file adds what is particular to this project; where it is silent,
-   the shared rules apply.
+   Before changing code, use the decohere-standards skill to select the relevant rules and task guide.
+   For behaviour changes, use decohere-testing. Without skill discovery, start at
+   `node_modules/@decohere/standards/skills/decohere-standards/SKILL.md`.
+   This file adds project-specific details.
    ```
 
-   Claude Code can also load them every session: in `.claude/CLAUDE.md`, add the line `@../node_modules/@decohere/standards/rules/README.md`.
+   Claude Code can share this entry point by importing `@../AGENTS.md` from `.claude/CLAUDE.md`.
 
 3. **Take updates automatically.** Add `.github/dependabot.yml`, or add this entry to it:
 
@@ -39,7 +40,9 @@ The rules every Typesmiths TypeScript project follows: classes with one job each
 
    Each new version arrives as a pull request. The [changelog](CHANGELOG.md) in it says what changed; CI runs the project's own checks against it.
 
-4. **Link them where people look.** `pnpm exec standards link` makes `docs/standards` a link to the installed rules, so they show in the file tree and in search, and follow each new version. Commit the link. (GitHub's web view can't follow it into `node_modules`.)
+4. **Run `pnpm exec standards link` after installing or upgrading.** It links `docs/standards`, the shared agent rule and each packaged skill in `.agents/skills` and, for projects with `.claude`, `.claude/skills`. Commit new relative links. Local files are preserved. Use `pnpm exec standards link --check` to detect a missing or conflicting link without writing. Both commands accept a custom rules directory.
+
+   The [router](skills/decohere-standards/SKILL.md) opens a short guide for a control, page, dialog or controller route as needed. The [testing skill](skills/decohere-testing/SKILL.md) covers watch mode and verification. Add a guide for a step in an existing workflow. Give a workflow its own skill when it has a distinct trigger and is useful on its own.
 
 5. **Keep the project's own guide short.** It lists what is particular to the project (its modules, extra file roles, where it differs on purpose) and links here for everything else. It doesn't copy these rules: a copy drifts.
 
