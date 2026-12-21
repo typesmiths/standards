@@ -4,9 +4,9 @@ How coding agents work in a repository so changes iterate in seconds and several
 
 ## Fast iteration loop (no exceptions)
 
-- **The loop is code → test → code → test, then lint and typecheck once at the end.** Never run workspace-wide typecheckers, template checkers or linters after each edit. Linting and typechecking guard edge cases before commit; they do not make the feature work, and running slow full-workspace checks mid-loop destroys iteration speed. Make the change, prove it works with fast targeted tests, iterate until the behaviour is right, and run lint and typecheck **once** before committing.
-- **Stay inside the target module and let Vitest watch what changed.** Codebases are split into bounded modules ([modules](modules.md)): read and edit only the module your task touches, never the whole repository. Keep one test watcher running (`vitest --watch --changed`, [tests](tests.md)) — or run only the touched spec during iteration — so feedback arrives in milliseconds; check for broader test regressions once at the end.
-- **Read once and stay strictly in scope.** Never re-read files, PRs or CI configs you already read or don't need, and never bundle unrequested refactors or side merges into a turn.
+- **Consult the matching rules before changing code.** Identify the owning module and the behaviour to change. Use the [standards skill](../skills/decohere-standards/SKILL.md) to select only the relevant sections. Load a task guide when you reach that step. For a cross-module request follow the public contract between the affected modules.
+- **Use the [test loop](tests.md) during implementation.** Keep feedback close to the behaviour under change and reserve workspace checks for the end. Revisit the selected rules when reviewing the diff.
+- **Stay in scope.** Reuse material already in context. Keep unrelated refactors and merges separate.
 
 ## Worktrees and the manager chat
 

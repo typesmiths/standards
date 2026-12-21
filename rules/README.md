@@ -2,7 +2,7 @@
 
 The core rule comes first: [model the real-world process](modules.md#model-the-real-world-process). Code describes how the business works, not how the database or other infrastructure works; every other rule serves that.
 
-Read in this order before changing code in a project that follows them:
+Before changing code, use the [standards skill](../skills/decohere-standards/SKILL.md) to pick the relevant sections. For a full introduction, read in this order.
 
 1. [Code](code.md): one class per job, loose functions, names, errors, the environment.
 2. [Files and folders](files-and-folders.md): `<thing>.<role>.ts`, subdomains then kinds, packages.

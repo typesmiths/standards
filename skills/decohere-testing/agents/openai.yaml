@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decohere Testing"
+  short_description: "Drive a change with focused tests and Vitest watch"
+  default_prompt: "Use $decohere-testing to test this change in watch mode and run the project checks when the behaviour is correct."
