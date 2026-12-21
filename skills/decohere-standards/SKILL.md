@@ -36,7 +36,7 @@ For UI runtime bugs, inspect the running browser's Console and Network first. Us
 
 `files-and-folders.md` holds the file roles (what `.model.ts`, `.const.ts` and `.store.ts` may hold), the ban on `utils` and helper files, and what belongs in `components/`. Splitting a component, extracting logic out of one, or creating any new file needs it, even when the task is "only UI".
 
-## 3. Test the behaviour while editing
+## 3. Execute the fast loop (no exceptions)
 
 For a behaviour change, use [decohere-testing](../decohere-testing/SKILL.md) to select a spec and keep one watcher running. Watch the outcome after every save. Add missing cases as you go. Run the project's broader verification at the end. Documentation-only edits use documentation checks.
 
