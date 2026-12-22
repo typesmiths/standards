@@ -46,7 +46,7 @@ test("link installs portable rules, guides and skills for both clients and is re
 		join(pkg, "agents/rule.md"),
 	);
 	for (const client of [".agents", ".claude"]) {
-		for (const name of ["decohere-standards", "decohere-testing"]) {
+		for (const name of ["decohere-standards", "decohere-testing", "decohere-chat-status"]) {
 			const dir = join(root, client, "skills", name);
 			assert.equal(isAbsolute(readlinkSync(dir)), false);
 			assert.equal(realpathSync(dir), join(pkg, "skills", name));
