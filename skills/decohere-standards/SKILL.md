@@ -1,7 +1,7 @@
 ---
 name: decohere-standards
 description: >-
-  Route coding tasks in a modular Decohere application to the minimal set of architecture, API, UI,
+  Route coding, UI design and review tasks in a modular Decohere application to the minimal set of architecture, API, UI,
   testing, and agent workflow docs under docs/standards/. Activate at the start of any coding,
   refactoring or debugging task. Select the relevant rules and, when needed, the guide for a
   control, page, dialog, HTTP route, write, migration, fixture loader or release.
@@ -35,6 +35,8 @@ For UI runtime bugs, inspect the running browser's Console and Network first. Us
 | **Quick pre-commit check**                                      | `docs/standards/dos-and-donts.md`                                                                                          |
 
 `files-and-folders.md` holds the file roles (what `.model.ts`, `.const.ts` and `.store.ts` may hold), the ban on `utils` and helper files, and what belongs in `components/`. Splitting a component, extracting logic out of one, or creating any new file needs it, even when the task is "only UI".
+
+For UI design, implementation and review, start with **Compose screens from the theme** in `docs/standards/ui.md`. Map the screen to existing components. For each gap, decide whether to adapt the screen, change a shared default or extend the library. Check any local styling or interaction code for a specific constraint that justifies it.
 
 ## 3. Execute the fast loop (no exceptions)
 

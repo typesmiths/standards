@@ -43,7 +43,21 @@ localTasks = localTasks.map((t) => (t.id === task.id ? { ...t, completed: true }
 - **Check the design language across modules.** Apply the same component checks wherever features render. When one view genuinely needs an exception, name its purpose and limit it to that view. This keeps a document preview, for example, from becoming a precedent for hand-built application grids.
 - **Name a component for its thing and its role** ([files and folders](files-and-folders.md#components)).
 - **Split a component when it does more than one job.** A dialog with tabs is a frame plus one component per tab; a page with a table and a side panel is three components. Size is the warning sign: past a few hundred lines a component holds several jobs, and changing one risks the others. A project sets its limit in its own guide.
-- **A component styles its own layout, nothing more.** A look that two components need (a form field, a section heading, a row of figures) becomes a `framework/ui` component or a theme class. Colours, sizes and spacing come from the theme's tokens, never a raw value. A style block longer than its markup is rebuilding a missing part of the framework.
+
+## Compose screens from the theme
+
+The theme and shared component library express the whole design language, from a page or dialog down to a dropdown. A rich theme lets teams build more kinds of screens with less code on each one. Aim for markup that reads like an outline of the user's task, with little or no local CSS.
+
+- **Compose first.** Look in the component catalogue and at a working screen. Choose the page or dialog, then its header, actions, sections, navigation, content and feedback. Supply data, labels and callbacks through public props and slots. Let those parts handle spacing, typography, surfaces, motion, focus, scrolling and responsive behaviour.
+- **Adapt the screen to an existing pattern** when it serves the task. If a row is crowded, move secondary details into the standard detail view before shrinking the fields.
+- **Change the shared default** when every use should improve. If inputs and dropdowns sit at different heights, correct the shared field sizing. If dialogs lose keyboard focus, fix the dialog component.
+- **Extend the library** when a real need is missing. Give a different use of the same component a meaningful variant or slot. Give a new interaction its own reusable component. A section with a count and actions belongs in the shared section heading. Keep feature names, business rules and page switches out of the shared API.
+
+A page owns its content, workflow and the placement of its parts. Use theme tokens for the few layout rules it needs. A token in a local rule that restyles a component is still an override. Avoid selectors that reach inside components, local token overrides, theme checks and copies of shared interaction logic.
+
+**Keep exceptions narrow.** A floor plan can position tables by their coordinates while using the standard selection panel. Explain the unique constraint beside the local code. If another screen needs the same treatment, move it into the library.
+
+**Review the result in context.** Show a shared change in the catalogue and on the affected screen. Check another consumer, supported themes, narrow and wide layouts, keyboard use and relevant states. Remove workarounds the shared change replaces. A useful review question is whether the next page can get the same result using the public API alone.
 
 ## Modules meet in the shell
 
