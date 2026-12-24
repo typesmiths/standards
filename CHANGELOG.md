@@ -2,6 +2,7 @@
 
 ## 0.6.0
 
+- Minor — Add [decohere-branch-previews](skills/decohere-branch-previews/SKILL.md) for testing commits against fresh, dev or approved production data in a disposable environment. Run `standards link` after upgrading.
 - Minor — Add [decohere-chat-status](skills/decohere-chat-status/SKILL.md) to check recent assistant updates and turn status in a selected local Codex chat. Run `standards link` after upgrading.
 - Minor — Ship [task guides](skills/decohere-standards/SKILL.md) for shared controls, pages, dialogs and HTTP routes, plus a [testing skill](skills/decohere-testing/SKILL.md) for focused watch mode and final checks. Run `standards link` after upgrading to pick up new skills. `standards link --check` detects missing or conflicting links without writing.
 - Minor ([files and folders](rules/files-and-folders.md#application-layout-four-buckets)): lay an application's `src/` out in four buckets: `apps/` (hosts and composition roots), `framework/` (domain-agnostic substrate), `core/` (shared core domains) and `modules/` (bounded contexts). A module's UI is its `<module>.web`, importing only contracts and `framework/ui`. Never create an `infrastructure/` folder; adapters live in the api's `adapters/`.

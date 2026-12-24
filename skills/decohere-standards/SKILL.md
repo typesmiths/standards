@@ -49,6 +49,8 @@ For a behaviour change, use [decohere-testing](../decohere-testing/SKILL.md) to 
 | Add a modal, drawer, nested editor or wizard    | [Dialog or panel](references/dialog.md)    |
 | Expose a contract operation over HTTP           | [Controller route](references/route.md)    |
 
+For a disposable dev environment with fresh data or a writable snapshot, use [decohere-branch-previews](../decohere-branch-previews/SKILL.md).
+
 For a vertical slice, finish the contract and API before opening the UI guide. For a small edit, use just the relevant rules and test loop.
 
 Review the diff against the selected rules. Check the relevant failure case, remove local workarounds superseded by shared code and report any unverified behaviour.
