@@ -40,10 +40,10 @@ localTasks = localTasks.map((t) => (t.id === task.id ? { ...t, completed: true }
 
 ## One component per job
 
+- **Check the design language across modules.** Apply the same component checks wherever features render. When one view genuinely needs an exception, name its purpose and limit it to that view. This keeps a document preview, for example, from becoming a precedent for hand-built application grids.
 - **Name a component for its thing and its role** ([files and folders](files-and-folders.md#components)).
 - **Split a component when it does more than one job.** A dialog with tabs is a frame plus one component per tab; a page with a table and a side panel is three components. Size is the warning sign: past a few hundred lines a component holds several jobs, and changing one risks the others. A project sets its limit in its own guide.
 - **A component styles its own layout, nothing more.** A look that two components need (a form field, a section heading, a row of figures) becomes a `framework/ui` component or a theme class. Colours, sizes and spacing come from the theme's tokens, never a raw value. A style block longer than its markup is rebuilding a missing part of the framework.
-- **Check the design language across modules.** Apply the same component checks wherever features render. When one view genuinely needs an exception, name its purpose and limit it to that view. This keeps a document preview, for example, from becoming a precedent for hand-built application grids.
 
 ## Modules meet in the shell
 

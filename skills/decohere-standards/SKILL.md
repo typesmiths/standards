@@ -51,6 +51,8 @@ For a behaviour change, use [decohere-testing](../decohere-testing/SKILL.md) to 
 | Change saved data, publish a draft, migrate or retry a side effect | [Write and recovery](references/write.md)      |
 | Load fixtures or change builds, caches or delivery                 | [Fixtures and releases](references/release.md) |
 
+For a disposable dev environment with fresh data or a writable snapshot, use [decohere-branch-previews](../decohere-branch-previews/SKILL.md).
+
 For a vertical slice, finish the contract and API before opening the UI guide. For a small edit, use just the relevant rules and test loop.
 
 Review the diff against the selected rules. Check the relevant failure case, remove local workarounds superseded by shared code and report any unverified behaviour.

@@ -42,7 +42,7 @@ The rules every Typesmiths TypeScript project follows: classes with one job each
 
 4. **Run `pnpm exec standards link` after installing or upgrading.** It links `docs/standards`, the shared agent rule and each packaged skill in `.agents/skills` and, for projects with `.claude`, `.claude/skills`. Commit new relative links. Local files are preserved. Use `pnpm exec standards link --check` to detect a missing or conflicting link without writing. Both commands accept a custom rules directory.
 
-   The [router](skills/decohere-standards/SKILL.md) opens a short guide for a control, page, dialog or controller route as needed. The [testing skill](skills/decohere-testing/SKILL.md) covers watch mode and verification. Add a guide for a step in an existing workflow. Give a workflow its own skill when it has a distinct trigger and is useful on its own.
+   The [router](skills/decohere-standards/SKILL.md) opens a short guide for a control, page, dialog or controller route as needed. The [testing skill](skills/decohere-testing/SKILL.md) covers watch mode and verification. The [branch preview skill](skills/decohere-branch-previews/SKILL.md) covers isolated dev environments, reusing a writable snapshot across commits and cleaning up on expiry. The [chat status skill](skills/decohere-chat-status/SKILL.md) checks progress in another local Codex chat by title or thread ID. Add a guide for a step in an existing workflow. Give a workflow its own skill when it has a distinct trigger and is useful on its own.
 
 5. **Keep the project's own guide short.** It lists what is particular to the project (its modules, extra file roles, where it differs on purpose) and links here for everything else. It doesn't copy these rules: a copy drifts.
 
