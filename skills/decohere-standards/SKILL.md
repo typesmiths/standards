@@ -3,25 +3,26 @@ name: decohere-standards
 description: >-
   Route coding, UI design and review tasks in a modular Decohere application to the minimal set of architecture, API, UI,
   testing, and agent workflow docs under docs/standards/. Activate at the start of any coding,
-  refactoring, or debugging task to identify the target module and slice (UI, API, or both), load
-  only the 2–3 standard docs it needs (always files-and-folders.md when a file is added, split,
-  renamed or moved), and execute the fast code-test inner loop.
+  refactoring or debugging task. Select the relevant rules and, when needed, the guide for a
+  control, page, dialog or HTTP route.
 ---
 
 # Decohere Standards Router
 
 ## 1. Identify module and slice
 
-Before reading docs or editing files, name:
+Identify both before reading detailed rules or editing files.
 
-- **Module:** the single bounded context (`modules/<mod>/`, `core/<mod>/`, `framework/`, or `apps/`).
-- **Slice:** **API** (contracts / domain / api), **UI** (`*.web` pages / components / store), or **both**.
+- **Module** — the owning bounded context (`modules/<mod>/`, `core/<mod>/`, `framework/`, or `apps/`).
+- **Slice** — **API** (contracts / domain / api), **UI** (`*.web` pages / components / store), or **both**.
 
-Stay strictly inside that module and slice. Never scan unrelated modules or CI configs.
+Identify the observable outcome and one neighbouring implementation. Before an edit, consult the matching rule sections below. Reuse rules already in context. When scope grows, follow only the dependency or boundary involved. For an explicit review, cover the requested scope and report findings before changing behaviour.
 
-## 2. Read ONLY the matching standards (2–3 files max)
+For UI runtime bugs, inspect the running browser's Console and Network first. Use the project's equivalent rules directory or `node_modules/@decohere/standards/rules/` if the default link is absent.
 
-| Slice / Task                                                    | Read ONLY                                                                                                                  |
+## 2. Pick the relevant rules for this step
+
+| Slice / Task                                                    | Rules                                                                                                                      |
 | :-------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------- |
 | **API** (endpoint, domain logic, provider, adapter, contracts)  | `docs/standards/modules.md`, `docs/standards/code.md`                                                                      |
 | **UI** (page, component, store, live subscriptions, busy state) | `docs/standards/ui.md`, `docs/standards/files-and-folders.md`                                                              |
@@ -39,7 +40,19 @@ For UI design, implementation and review, start with **Compose screens from the 
 
 ## 3. Execute the fast loop (no exceptions)
 
-1. **Code → test → code → test:** iterate strictly against the touched spec (or a running `vitest --watch --changed` watcher) so feedback stays in milliseconds.
-2. **No mid-loop linting or typechecking:** do **not** run workspace-wide typecheckers, template checkers, or linters between edits — they guard edge cases at the end, not functionality during iteration.
-3. **Verify once at the end:** when the behaviour works, run the broader tests, typecheck, and lint **once** before committing (skip code checks on docs-only changes; skip rerunning checks after `--ff-only` merges).
-4. **UI/runtime bugs:** inspect the running browser Console and Network first before reading code or `git log`.
+For a behaviour change, use [decohere-testing](../decohere-testing/SKILL.md) to select a spec and keep one watcher running. Watch the outcome after every save. Add missing cases as you go. Run the project's broader verification at the end. Documentation-only edits use documentation checks.
+
+## 4. Open only the guide for the work in front of you
+
+| Task                                            | Guide                                      |
+| ----------------------------------------------- | ------------------------------------------ |
+| Create or extend a library component            | [Shared UI control](references/control.md) |
+| Add a screen, navigation entry or routed detail | [Module page](references/page.md)          |
+| Add a modal, drawer, nested editor or wizard    | [Dialog or panel](references/dialog.md)    |
+| Expose a contract operation over HTTP           | [Controller route](references/route.md)    |
+
+For a disposable dev environment with fresh data or a writable snapshot, use [decohere-branch-previews](../decohere-branch-previews/SKILL.md).
+
+For a vertical slice, finish the contract and API before opening the UI guide. For a small edit, use just the relevant rules and test loop.
+
+Review the diff against the selected rules. Check the relevant failure case, remove local workarounds superseded by shared code and report any unverified behaviour.

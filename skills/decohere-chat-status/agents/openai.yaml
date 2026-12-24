@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decohere Chat Status"
+  short_description: "Check recent progress in another local Codex chat"
+  default_prompt: "Use $decohere-chat-status to check the latest progress and blockers in a named local Codex chat."
