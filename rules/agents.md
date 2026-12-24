@@ -2,10 +2,10 @@
 
 How coding agents work in a repository so changes iterate in seconds and several sessions can share one machine without stepping on each other's branches, dev servers or deployments.
 
-## Fast iteration loop (no exceptions)
+## Mandatory iteration loop
 
 - **Consult the matching rules before changing code.** Identify the owning module and the behaviour to change. Use the [standards skill](../skills/decohere-standards/SKILL.md) to select only the relevant sections. Load a task guide when you reach that step. For a cross-module request follow the public contract between the affected modules.
-- **Use the [test loop](tests.md) during implementation.** Keep feedback close to the behaviour under change and reserve workspace checks for the end. Revisit the selected rules when reviewing the diff.
+- **Use the [test loop](tests.md) during implementation.** Follow the mandatory watcher and pre-push rules. Only the project owner can authorize a task-specific exception. Revisit the selected rules when reviewing the diff.
 - **Stay in scope.** Reuse material already in context. Keep unrelated refactors and merges separate.
 
 ## Worktrees and the manager chat
