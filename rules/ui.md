@@ -25,6 +25,9 @@ The same split as a controller, a provider and the domain.
 - **One busy indicator at the shell, never one per button.** Track in-flight contract writes once at the composition root (with a short delay so fast calls don't flash, and a brief minimum hold once shown) to drive one shell-level busy overlay that blocks duplicate clicks. Pages and components never hand-roll custom loading flags or spinners for routine writes.
 - **Pages retain only the live topics they show.** When the UI subscribes to live server events (such as SSE), each mounted page retains the topics it renders through its module's store over one multiplexed connection per tab, patching the store in place from domain deltas and buffering incoming deltas while writes are in flight. Every subscribed scope — including an empty one — emits an initial snapshot or empty acknowledgement so loading skeletons never stall. Because a cached snapshot can replay synchronously when a page's reactive effect subscribes, the store wraps subscription setup and event application outside reactive tracking (untracked) so the page's effect tracks only its route inputs, never the store state it reads and mutates — otherwise mutating the store re-triggers the effect in an infinite unsubscribe/resubscribe loop.
 
+- **Take the edit baseline when the editor opens.** Keep the original values separate from the mutable draft and incoming events. Send the baseline with the intended changes as described in [reads, edits and migrations](modules.md#reads-edits-and-migrations). A conflict must leave the user's work available to compare or retry.
+- **Count a live subscription once it opens.** A failed setup must leave the next caller able to retry. Share a topic until its last subscriber leaves and make each release safe to call twice.
+
 ```ts
 // Do: the page asks its store; the store owns the call, the mapping and the rollback
 const tasks = useTasksStore();
@@ -37,6 +40,7 @@ localTasks = localTasks.map((t) => (t.id === task.id ? { ...t, completed: true }
 
 ## One component per job
 
+- **Check the design language across modules.** Apply the same component checks wherever features render. When one view genuinely needs an exception, name its purpose and limit it to that view. This keeps a document preview, for example, from becoming a precedent for hand-built application grids.
 - **Name a component for its thing and its role** ([files and folders](files-and-folders.md#components)).
 - **Split a component when it does more than one job.** A dialog with tabs is a frame plus one component per tab; a page with a table and a side panel is three components. Size is the warning sign: past a few hundred lines a component holds several jobs, and changing one risks the others. A project sets its limit in its own guide.
 

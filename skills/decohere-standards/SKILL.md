@@ -4,7 +4,7 @@ description: >-
   Route coding, UI design and review tasks in a modular Decohere application to the minimal set of architecture, API, UI,
   testing, and agent workflow docs under docs/standards/. Activate at the start of any coding,
   refactoring or debugging task. Select the relevant rules and, when needed, the guide for a
-  control, page, dialog or HTTP route.
+  control, page, dialog, HTTP route, write, migration, fixture loader or release.
 ---
 
 # Decohere Standards Router
@@ -44,12 +44,14 @@ For a behaviour change, use [decohere-testing](../decohere-testing/SKILL.md) to 
 
 ## 4. Open only the guide for the work in front of you
 
-| Task                                            | Guide                                      |
-| ----------------------------------------------- | ------------------------------------------ |
-| Create or extend a library component            | [Shared UI control](references/control.md) |
-| Add a screen, navigation entry or routed detail | [Module page](references/page.md)          |
-| Add a modal, drawer, nested editor or wizard    | [Dialog or panel](references/dialog.md)    |
-| Expose a contract operation over HTTP           | [Controller route](references/route.md)    |
+| Task                                                               | Guide                                          |
+| ------------------------------------------------------------------ | ---------------------------------------------- |
+| Create or extend a library component                               | [Shared UI control](references/control.md)     |
+| Add a screen, navigation entry or routed detail                    | [Module page](references/page.md)              |
+| Add a modal, drawer, nested editor or wizard                       | [Dialog or panel](references/dialog.md)        |
+| Expose a contract operation over HTTP                              | [Controller route](references/route.md)        |
+| Change saved data, publish a draft, migrate or retry a side effect | [Write and recovery](references/write.md)      |
+| Load fixtures or change builds, caches or delivery                 | [Fixtures and releases](references/release.md) |
 
 For a disposable dev environment with fresh data or a writable snapshot, use [decohere-branch-previews](../decohere-branch-previews/SKILL.md).
 

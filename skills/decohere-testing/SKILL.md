@@ -17,6 +17,10 @@ Start with the relevant part of `docs/standards/tests.md` (or `node_modules/@dec
 | Store, preview or draft               | Store and its provider, or a reactive scope              | Cached replay, out-of-order response, edits during save, disposal                     |
 | Page, dialog or control               | Model or store for decisions, browser for rendering      | Keyboard, touch, focus return, scrolling, loading, error and retry                    |
 
+For a shared record, open two clients at the same revision. Save independent fields in reverse order, then change the same field in both. Read back after each commit. For a subscription, fail setup once, retry, retain twice and release the two callers separately. Check that only the last release closes the connection.
+
+For tooling changes, use a fake destination that counts writes. Exercise missing configuration and a conflict in the last dataset. For cached applications, install a built release in a fresh browser profile, change what the server offers and load a previously unopened module. Source-mode tests cannot prove what shipped in the cache.
+
 Use controlled promises, clocks and isolated data. Assert what a caller can see after the operation. A successful HTTP response alone cannot prove what a later read returns.
 
 ## Keep one watcher

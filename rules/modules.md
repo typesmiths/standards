@@ -56,9 +56,17 @@ The other rules on this page, and on [code](code.md), follow from this one ([do 
 - **An operation on one is `POST /<aggregate>/:id/<operation>`** in the domain's word (`/orders/:id/cancel`); one on them all sits on the collection (`POST /orders/pause`). Children stay under their parent (`/orders/:id/fills`).
 - **Every route declares its authorization explicitly** (`@Authorize(...)` or `@AllowAnonymous()`), checked statically in CI so no endpoint ships unprotected by omission. Security and policy checks fail closed when configuration is empty or missing.
 
+## Reads, edits and migrations
+
+- **A read or subscription leaves business data unchanged.** A user opening a screen may have read-only access. Make a migration an explicit, authorised command. Show which records would change, define how to resolve duplicate IDs, and make a second run safe. Keep the source until the destination is durable.
+- **Decide against current data at commit time.** A transaction that writes an object assembled before it began can still erase another writer's work. Read current state inside the transaction. Enforce create-only IDs there. For an edit, accept the intended changes and a revision or the original values. Keep independent changes and reject conflicting ones. Treat an omitted field separately from a request to clear it.
+- **Give each writer a scope.** A background refresh owns fetched values. Preserve claims, progress and decisions made by other operations. Stage unpublished changes separately, and resolve conflicts against current data again on publication. A preview must use the same calculation as the command without writing.
+
 ## External side effects and concurrency
 
 - **Persist intent before calling outside, and never clear an in-flight claim after a post-call booking error.** Record that a send or external action is in flight before calling the outside system. If the outside call succeeds and local follow-up throws, keep the claim intact and reconcile — clearing it causes a duplicate send on the next run.
+- **A lost response leaves the outcome unknown.** Record a stable reference and the intended effect for each independently retryable step. Reuse a provider's idempotency key when available. Otherwise look up the effect and verify its identity, destination and value before proceeding. If acceptance remains uncertain, stop for reconciliation. A timeout alone never proves rejection.
+- **Keep cleanup recoverable.** Deleting metadata can lose the only path to a file. Retain that path until deletion succeeds or record a cleanup job in the same transaction. On retry, verify the object still belongs to the operation and accept an already absent object.
 - **Acquire uniqueness checks and locks before mutating collaborators.** Claim the aggregate's row or lock before moving money or changing another module, so a refused or duplicate request never leaves partial side effects behind.
 - **In-process locks don't protect across processes.** An API server and a background worker don't share memory. Any state machine touched by more than one process uses a database lock, lease, or grace window before another process treats in-flight work as stopped.
 
