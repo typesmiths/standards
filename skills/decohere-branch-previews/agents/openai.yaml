@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decohere Branch Previews"
+  short_description: "Test branch changes on disposable database snapshots"
+  default_prompt: "Use $decohere-branch-previews to plan an isolated dev preview, choose the right data source and verify cleanup."
