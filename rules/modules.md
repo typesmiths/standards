@@ -14,6 +14,16 @@ This is the core of domain-driven design, and the rule the others serve. Code de
 
 The other rules on this page, and on [code](code.md), follow from this one ([do and don't](dos-and-donts.md)).
 
+## Read the module design before work
+
+For every affected module, including a shared dependency you change, read its `README.md`, inspect `design.svg` and read the architecture decisions the guide cites before planning, reviewing or editing. This applies to fixes, UI work, data changes and tests as well as features. If the scope grows, do this for the next module before touching it. Identify the fact it owns, its public boundary and the rule the change must preserve.
+
+**Only the project owner can approve a departure from an accepted design.** Stop the affected work, point to the decision, explain the conflict and proposed change, and wait for explicit approval for that departure. Existing code, a missing document, passing checks or a previous exception cannot grant approval. Record an approved change in the guide, diagram and applicable decision record with the implementation. When creating a module, write its design first. Restore missing documentation from confirmed decisions or ask the owner about unresolved choices.
+
+**Every module root explains itself.** Keep a `README.md` (what the module is for, its entities, its rules, and where it meets other modules) and a `design.svg` diagram (contracts, api edge, domain structure, storage, and external boundaries) for each module. Store the canonical files under `docs/domain/<module>/` and symlink `README.md` and `design.svg` into the module's root directory so opening the module shows its purpose and design immediately without duplicating docs.
+
+Module discovery tools must surface the canonical guide, diagram and linked decisions. Use the same module inventory for CI. Reject missing or empty documents, invalid diagrams, broken local references, and missing or misdirected module links, including on documentation-only changes and deletions. These checks verify the files. The agent must still read them and obtain any required approval.
+
 ## Cutting modules
 
 - **A module is a bounded context, cut by intent:** where things change apart. Not by technology, and not by the shape of the data.
@@ -46,7 +56,6 @@ The other rules on this page, and on [code](code.md), follow from this one ([do 
 - **Every caller goes through the interface.** A page calls the controller over HTTP, through its module's store ([UI](ui.md)). Another module injects the interface's token: in one process it gets the provider itself; when the modules are separate services it gets an HTTP client implementing the same interface, which calls the controller and gets the same answer. Only that binding changes.
 - **Querying another module:** ask it directly through its interface. Keep a copy of its data, fed by its events, only where a read is too hot to ask each time. The bus carries events, not queries.
 - **An api is laid out by kind:** `controllers/`, `providers/`, `adapters/`, `migrations/`, `handlers/`, `publishers/`, `jobs/` (or `processes/`), `contract/` (for `<contract>.contract.spec.ts`), with the module's `.module.ts` and config at its root. Test files other than specs go in `__fixtures__` ([tests](tests.md)); `testing/` holds only the fakes other modules' tests use.
-- **Every module root explains itself.** Keep a `README.md` (what the module is for, its entities, its rules, and where it meets other modules) and a `design.svg` diagram (contracts, api edge, domain structure, storage, and external boundaries) for each module. Store the canonical files under `docs/domain/<module>/` and symlink `README.md` and `design.svg` into the module's root directory so opening the module shows its purpose and design immediately without duplicating docs.
 - **One repository per aggregate root**, in the domain. An entity carries its own table mapping, as the ORM's decorators on its class: that is the one outside package a domain may import, and only for that. No second class or schema per table.
 
 ## HTTP

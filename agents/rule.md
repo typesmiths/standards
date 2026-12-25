@@ -4,6 +4,8 @@ trigger: always_on
 
 # Decohere Standards — How to Code
 
+Before planning, reviewing or editing, follow `docs/standards/modules.md` under “Read the module design before work”. Open the affected module’s README, design diagram and cited decisions. A departure requires the project owner’s explicit approval.
+
 1. **Scope to one module and slice first.** Identify the target module and whether the task is **UI**, **API**, or **both**. Read and edit only what that slice needs — never scan the whole repo, re-read files already in context, or bundle unrequested side work.
 2. **Consult the standards before editing.** Use `decohere-standards` to open only the relevant rules and task guide. Include `files-and-folders.md` when adding, splitting, renaming or moving files.
 3. **Use `decohere-testing` for behaviour changes.** Keep one focused watcher running while editing. Add missing cases and read each result. Run the project's lint and type checks when the behaviour works. If they uncover a defect, return to focused feedback and recheck the fix.

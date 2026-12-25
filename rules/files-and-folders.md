@@ -77,7 +77,7 @@ A component with no role is a framework primitive (`Button`, `Badge`, `DataGrid`
 ## Packages and modules
 
 - **A package or module has one job.** A base package holds contracts; provider packages implement them. Only the composition root names a provider.
-- **Each module directory has a `README.md` and `design.svg` at its root**, symlinked to `docs/domain/<module>/` so docs live in one place and stay visible right beside the code.
+- Keep the [module design and its two links](modules.md#read-the-module-design-before-work) beside the module’s code.
 - **Dependencies run one way.** In an application, a module is split by role: `<module>.contracts` (interfaces, tokens, events and the shapes other modules and clients use), `<module>.domain` (everything that decides — imports no contract types or infrastructure SDKs), `<module>.api` (the edge: providers, adapters, controllers, migrations, handlers, the module's entry) and `<module>.web` (module pages and UI, importing only `*.contracts` and `framework/ui`). `domain ← api → contracts ← web`, and other modules import only `*.contracts`. More in [modules](modules.md).
 - **Never create an `infrastructure/` folder.** Storage, HTTP, and third-party adapters belong in `<module>.api/adapters/` (or `core/<domain>/<domain>.api/adapters/`).
 

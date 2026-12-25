@@ -13,6 +13,8 @@ description: >-
 
 Identify both before reading detailed rules or editing files.
 
+**Every task starts with the [module design](../../rules/modules.md#read-the-module-design-before-work).** For each affected module read its README, diagram and cited decisions. Follow that rule before changing scope. If the proposed work would depart from the accepted design, wait for the project owner’s explicit approval.
+
 - **Module** — the owning bounded context (`modules/<mod>/`, `core/<mod>/`, `framework/`, or `apps/`).
 - **Slice** — **API** (contracts / domain / api), **UI** (`*.web` pages / components / store), or **both**.
 
