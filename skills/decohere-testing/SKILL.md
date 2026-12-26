@@ -34,4 +34,4 @@ Apply [the testing rules](../../rules/tests.md) before the first code or test ed
 
 If the watcher is unavailable or stops reporting relevant cases, pause implementation. Repair watch mode or ask the owner before proceeding. Never select a one-off run as a fallback. Use native watch mode with other runners.
 
-For [documentation-only PRs](../../rules/tests.md), run only relevant documentation checks. For every other PR, run the full project suite on the outgoing revision before each push. A failure blocks the push. Resume watch mode before fixing code and repeat full verification before trying to push again. Passing tests does not authorize pushing.
+For [documentation-only PRs](../../rules/tests.md), run only relevant documentation checks. For every other PR, run the entire unit test suite on the outgoing revision before each push. A failure blocks the push. Resume watch mode before fixing code and repeat full verification before trying to push again. Passing tests does not authorize pushing.
