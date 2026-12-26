@@ -6,7 +6,7 @@ How coding agents work in a repository so changes iterate in seconds and several
 
 - **[Read the module design before work](modules.md#read-the-module-design-before-work).** Follow the approval rule there for every task, including reviews and fixes.
 - **Consult the matching rules before changing code.** Identify the owning module and the behaviour to change. Use the [standards skill](../skills/decohere-standards/SKILL.md) to select only the relevant sections. Load a task guide when you reach that step. For a cross-module request follow the public contract between the affected modules.
-- **Use the [test loop](tests.md) during implementation.** Follow the mandatory watcher and pre-push rules. Only the project owner can authorize a task-specific exception. Revisit the selected rules when reviewing the diff.
+- **Follow the [testing rules](tests.md)** during implementation and before pushing. Revisit the selected rules when reviewing the diff.
 - **Stay in scope.** Reuse material already in context. Keep unrelated refactors and merges separate.
 
 ## Worktrees and the manager chat
@@ -36,5 +36,11 @@ How coding agents work in a repository so changes iterate in seconds and several
 
 ## Project guides and secrets
 
-- **Keep the project's own guide thin.** `AGENTS.md` (and any on-demand skills under `.agents/skills/`) lists only what is particular to that project — its domain facts, commands and deliberate deviations — and links to `docs/standards` (`pnpm exec standards link`) for shared rules so copies never drift. Load only the skill or doc the task needs.
+- **[Change shared rules at their source](#changing-a-rule).** Project guides and skills link to the rule and supply local commands and domain details.
 - **Never print, log, echo or commit credentials.** Secrets, tokens, service-account keys and local credential files stay out of terminal output, chat transcripts and commit history ([code](code.md#the-environment)).
+
+## Changing a rule
+
+1. Look for the rule in the shared standards first. If it already covers the request, link to it. Each rule has one home. Skills explain how to apply it.
+2. For a new or changed rule that applies across projects, edit the local [standards repository](https://github.com/typesmiths/standards) checkout and open a PR there. Follow its contributor guide and update the changelog. Installed files under `node_modules` and links into them are for reading.
+3. Update the consuming project's dependency and lockfile to adopt the reviewed revision. Run `pnpm exec standards link` and `pnpm exec standards link --check` and commit any new relative links. Keep only project-specific facts, commands and explicitly approved differences in the project guide.

@@ -2,6 +2,8 @@
 
 ## 0.6.0
 
+- Minor — Extend [one code path](rules/modules.md#one-code-path) to database providers and migrations. Document [where to change shared rules](rules/agents.md#changing-a-rule) and point the agent guides and skills to their source.
+
 - Minor — Require agents to [read the module design](rules/modules.md#read-the-module-design-before-work) before work and get owner approval for departures. Surface design documents in module discovery and validate them in CI.
 
 - Minor — Require [focused watch mode](rules/tests.md) while editing code and the entire unit test suite before pushing any PR that changes more than documentation. Documentation-only PRs need only documentation checks. Reserve task-specific exceptions for the project owner.

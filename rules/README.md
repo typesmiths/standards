@@ -14,4 +14,4 @@ Before changing code, use the [standards skill](../skills/decohere-standards/SKI
 
 Then copy from [samples](samples.md) and check your change against the [do's and don'ts](dos-and-donts.md).
 
-A project's own guide comes after these. It may add rules and roles of its own, and says where it differs on purpose; where it is silent, these rules apply.
+Use the [shared rule workflow](agents.md#changing-a-rule) when a standard needs to change. Follow the project guide for local commands, domain facts and approved differences.

@@ -25,7 +25,7 @@ Use controlled promises, clocks and isolated data. Assert what a caller can see 
 
 ## Mandatory watch loop
 
-Apply [the testing rules](../../rules/tests.md) before the first code or test edit. Only the project owner can explicitly waive watch mode or full pre-push verification for this task.
+Apply the [testing rules](../../rules/tests.md) before the first code or test edit.
 
 1. Find the closest existing spec and check the project's watch script. Reuse a running watcher if you can see its output and it covers this change. Otherwise start one in a terminal that stays open between edits.
 2. Use the local Vitest binary. For a known target, run `vitest --watch path/to/feature.spec.ts`. For a change spanning files, use the project's changed-file watcher or `vitest --watch --changed`. A clean checkout can start with no affected tests. An explicit path avoids that filter. Confirm the intended spec and case actually ran.
@@ -34,4 +34,4 @@ Apply [the testing rules](../../rules/tests.md) before the first code or test ed
 
 If the watcher is unavailable or stops reporting relevant cases, pause implementation. Repair watch mode or ask the owner before proceeding. Never select a one-off run as a fallback. Use native watch mode with other runners.
 
-For [documentation-only PRs](../../rules/tests.md), run only relevant documentation checks. For every other PR, run the entire unit test suite on the outgoing revision before each push. A failure blocks the push. Resume watch mode before fixing code and repeat full verification before trying to push again. Passing tests does not authorize pushing.
+Use the [testing rules](../../rules/tests.md) to select documentation checks or regression before pushing. Passing tests does not authorize pushing.

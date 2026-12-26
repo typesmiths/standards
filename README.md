@@ -18,7 +18,7 @@ The rules every Typesmiths TypeScript project follows: classes with one job each
 
    ```markdown
    Before changing code, use the decohere-standards skill to select the relevant rules and task guide.
-   For behaviour changes, use decohere-testing. Without skill discovery, start at
+   For code or test edits, use decohere-testing. Without skill discovery, start at
    `node_modules/@decohere/standards/skills/decohere-standards/SKILL.md`.
    This file adds project-specific details.
    ```
@@ -57,7 +57,7 @@ Semantic versions. A patch rewords without changing a rule. A minor adds a rule 
 
 ## Change a rule
 
-Open a pull request here. Say which project showed the need, and give the shape to write and the one to avoid. Add its lines to the [changelog](CHANGELOG.md). Changes collect on `main`; a release is a pull request from `main` into `release` with the version raised, and merging it puts it on npm ([publish](.github/workflows/publish.yml)), so `release` is what's on npm.
+Follow the [shared rule workflow](rules/agents.md#changing-a-rule). Say which project showed the need, and give the shape to write and the one to avoid. Add its lines to the [changelog](CHANGELOG.md). Changes collect on `main`; a release is a pull request from `main` into `release` with the version raised, and merging it puts it on npm ([publish](.github/workflows/publish.yml)), so `release` is what's on npm.
 
 ## Working on this repo
 
