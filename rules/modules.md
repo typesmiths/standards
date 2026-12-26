@@ -81,7 +81,9 @@ Module discovery tools must surface the canonical guide, diagram and linked deci
 
 ## One code path
 
-Test, paper and live run the same code. What differs (a venue, a clock, a market) is injected; product code never branches on a mode or an environment.
+**Trace one production path.** Follow a request from its entry point through authentication, the service and the repository before designing a change. Use that path in local development, simulation and production. Inject external boundaries such as venues, clocks and market feeds at composition. Keep test doubles in tests. If the shared path lacks a capability, extend it and add a regression test. Stop and ask the project owner before introducing a workaround.
+
+**Use one database provider by default.** Keep the provider, schema and migrations the same across environments. Point local development at a separate database through configuration. A second provider requires a compelling module-specific need, explicit approval from the project owner and the same architecture in production. A local preview or an existing exception elsewhere cannot justify one.
 
 - **Use a Polymorphic Registry instead of split-by-mode ports.** When a concept exists across live, paper and sim (venues, exchanges, payment gateways), put every implementation behind one interface declaring what it serves (for example its supported modes and optional capabilities) and collect them in one **Registry** fed by one multi-injected source/plugin port. All mode selection and isolation rules live inside the registry, so live code can never accidentally select a simulated implementation — without parallel `Paper*` / `Live*` ports or `if (mode === ...)` branches in callers ([do and don't](dos-and-donts.md)).
 - **Keep Registries separate from Repositories.** A **Registry** resolves system-level definitions or capabilities from configuration and registered plugins; a **Repository** persists per-aggregate state in storage. Don't merge lookup policy into a repository or store aggregate instances in a registry.
