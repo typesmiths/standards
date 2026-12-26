@@ -42,7 +42,7 @@ For UI design, implementation and review, start with **Compose screens from the 
 
 ## 3. Execute the fast loop (no exceptions)
 
-Before any code or test edit, apply the [mandatory watch loop](../decohere-testing/SKILL.md#mandatory-watch-loop). Only the project owner can waive watch mode or the full pre-push suite for this task.
+For documentation-only changes, follow the [documentation check rule](../../rules/tests.md). Before any code or test edit, apply the [mandatory watch loop](../decohere-testing/SKILL.md#mandatory-watch-loop). Only the project owner can waive watch mode or the entire unit test suite before pushing for this task.
 
 ## 4. Open only the guide for the work in front of you
 

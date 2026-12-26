@@ -4,7 +4,7 @@
 
 - Minor — Require agents to [read the module design](rules/modules.md#read-the-module-design-before-work) before work and get owner approval for departures. Surface design documents in module discovery and validate them in CI.
 
-- Minor — Require [focused watch mode](rules/tests.md) while editing code and the full test suite before every PR branch push. Reserve task-specific exceptions for the project owner.
+- Minor — Require [focused watch mode](rules/tests.md) while editing code and the entire unit test suite before pushing any PR that changes more than documentation. Documentation-only PRs need only documentation checks. Reserve task-specific exceptions for the project owner.
 
 - Minor — Add [write and recovery](skills/decohere-standards/references/write.md) and [fixture and release](skills/decohere-standards/references/release.md) guides. Clarify [read-only access, stale edits and uncertain outcomes](rules/modules.md#reads-edits-and-migrations), [editor and subscription lifetimes](rules/ui.md#pages-stores-and-components) and [delivery checks](rules/agents.md#local-verification-and-deployment). Extend the [testing skill](skills/decohere-testing/SKILL.md) with two-client, failed setup and cached release checks.
 - Minor — Add [decohere-branch-previews](skills/decohere-branch-previews/SKILL.md) for testing commits against fresh, dev or approved production data in a disposable environment. Run `standards link` after upgrading.
