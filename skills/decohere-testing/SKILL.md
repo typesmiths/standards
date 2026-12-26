@@ -23,11 +23,15 @@ For tooling changes, use a fake destination that counts writes. Exercise missing
 
 Use controlled promises, clocks and isolated data. Assert what a caller can see after the operation. A successful HTTP response alone cannot prove what a later read returns.
 
-## Keep one watcher
+## Mandatory watch loop
+
+Apply [the testing rules](../../rules/tests.md) before the first code or test edit. Only the project owner can explicitly waive watch mode or full pre-push verification for this task.
 
 1. Find the closest existing spec and check the project's watch script. Reuse a running watcher if you can see its output and it covers this change. Otherwise start one in a terminal that stays open between edits.
 2. Use the local Vitest binary. For a known target, run `vitest --watch path/to/feature.spec.ts`. For a change spanning files, use the project's changed-file watcher or `vitest --watch --changed`. A clean checkout can start with no affected tests. An explicit path avoids that filter. Confirm the intended spec and case actually ran.
 3. For a bug, reproduce it in the watcher before fixing it. For a feature, add the first missing case or start from existing coverage. Save a small change, read the latest result, add the next case as needed and repeat. Diagnose a failure before editing. If a save produces no rerun, check the path, include patterns and filters. In a container or sandbox, verify that filesystem events reach the watcher. A stale green screen gives no feedback.
 4. Stop only the watcher you started when feedback is complete (`q` in interactive Vitest). Run the project's required checks, including lint and typecheck, once for the completed change. If a check fails, fix the cause with focused feedback and repeat the affected checks. Report the specs, checks and gaps.
 
-Keep broad suites out of the edit cycle. When watch is unavailable, use a focused `vitest run path/to/feature.spec.ts` and say why. In packages with a different runner, use its native equivalent. Documentation alone needs the applicable documentation checks.
+If the watcher is unavailable or stops reporting relevant cases, pause implementation. Repair watch mode or ask the owner before proceeding. Never select a one-off run as a fallback. Use native watch mode with other runners. Documentation-only edits use documentation checks during editing.
+
+Before every PR branch push, run the full project suite on the outgoing revision. A failure blocks the push. Resume watch mode before fixing code and repeat full verification before trying to push again. Passing tests does not authorize pushing.

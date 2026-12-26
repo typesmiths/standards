@@ -13,6 +13,8 @@ description: >-
 
 Identify both before reading detailed rules or editing files.
 
+**Every task starts with the [module design](../../rules/modules.md#read-the-module-design-before-work).** For each affected module read its README, diagram and cited decisions. Follow that rule before changing scope. If the proposed work would depart from the accepted design, wait for the project owner’s explicit approval.
+
 - **Module** — the owning bounded context (`modules/<mod>/`, `core/<mod>/`, `framework/`, or `apps/`).
 - **Slice** — **API** (contracts / domain / api), **UI** (`*.web` pages / components / store), or **both**.
 
@@ -40,7 +42,7 @@ For UI design, implementation and review, start with **Compose screens from the 
 
 ## 3. Execute the fast loop (no exceptions)
 
-For a behaviour change, use [decohere-testing](../decohere-testing/SKILL.md) to select a spec and keep one watcher running. Watch the outcome after every save. Add missing cases as you go. Run the project's broader verification at the end. Documentation-only edits use documentation checks.
+Before any code or test edit, apply the [mandatory watch loop](../decohere-testing/SKILL.md#mandatory-watch-loop). Only the project owner can waive watch mode or the full pre-push suite for this task.
 
 ## 4. Open only the guide for the work in front of you
 
