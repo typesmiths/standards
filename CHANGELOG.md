@@ -2,6 +2,8 @@
 
 ## 0.6.0
 
+- Minor — Preserve references in [partial transfers](rules/modules.md#reads-edits-and-migrations), [verify mounted refresh and saved preferences](skills/decohere-standards/references/write.md) and [reuse scoped approvals](rules/agents.md#mandatory-iteration-loop).
+
 - Minor — Extend [one code path](rules/modules.md#one-code-path) to database providers and migrations. Document [where to change shared rules](rules/agents.md#changing-a-rule) and point the agent guides and skills to their source.
 
 - Minor — Require agents to [read the module design](rules/modules.md#read-the-module-design-before-work) before work and get owner approval for departures. Surface design documents in module discovery and validate them in CI.

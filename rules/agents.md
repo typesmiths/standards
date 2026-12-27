@@ -7,6 +7,7 @@ How coding agents work in a repository so changes iterate in seconds and several
 - **[Read the module design before work](modules.md#read-the-module-design-before-work).** Follow the approval rule there for every task, including reviews and fixes.
 - **Consult the matching rules before changing code.** Identify the owning module and the behaviour to change. Use the [standards skill](../skills/decohere-standards/SKILL.md) to select only the relevant sections. Load a task guide when you reach that step. For a cross-module request follow the public contract between the affected modules.
 - **Follow the [testing rules](tests.md)** during implementation and before pushing. Revisit the selected rules when reviewing the diff.
+- **Carry forward the user's decisions within their scope.** Check prior evidence and the actual permissions of the relevant connection before declaring a blocker. Reuse valid approvals and group related checks. If a separate gate remains, name it and explain the exact action needed in the user's current client. Never treat one operation as standing access.
 - **Stay in scope.** Reuse material already in context. Keep unrelated refactors and merges separate.
 
 ## Worktrees and the manager chat
