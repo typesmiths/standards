@@ -68,6 +68,7 @@ Module discovery tools must surface the canonical guide, diagram and linked deci
 ## Reads, edits and migrations
 
 - **A read or subscription leaves business data unchanged.** A user opening a screen may have read-only access. Make a migration an explicit, authorised command. Show which records would change, define how to resolve duplicate IDs, and make a second run safe. Keep the source until the destination is durable.
+- **A partial copy cannot express deletion by omission.** Keep stable references and permitted metadata when excluding large files. Merge by logical identity, preserve destination-only records and resolve conflicts before writing. Where keys differ, verify that re-encrypted records still open and their references resolve.
 - **Decide against current data at commit time.** A transaction that writes an object assembled before it began can still erase another writer's work. Read current state inside the transaction. Enforce create-only IDs there. For an edit, accept the intended changes and a revision or the original values. Keep independent changes and reject conflicting ones. Treat an omitted field separately from a request to clear it.
 - **Give each writer a scope.** A background refresh owns fetched values. Preserve claims, progress and decisions made by other operations. Stage unpublished changes separately, and resolve conflicts against current data again on publication. A preview must use the same calculation as the command without writing.
 
