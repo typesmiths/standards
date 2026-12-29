@@ -2,6 +2,8 @@
 
 ## 0.6.0
 
+- Minor — Add [issue and pull request](rules/agents.md#issues-and-pull-requests) writing rules: state clear user-perspective objectives and observable outcomes in issues, and keep grouped pull requests concise by linking the issues instead of repeating their details.
+
 - Minor — Preserve references in [partial transfers](rules/modules.md#reads-edits-and-migrations), [verify mounted refresh and saved preferences](skills/decohere-standards/references/write.md) and [reuse scoped approvals](rules/agents.md#mandatory-iteration-loop).
 
 - Minor — Extend [one code path](rules/modules.md#one-code-path) to database providers and migrations. Document [where to change shared rules](rules/agents.md#changing-a-rule) and point the agent guides and skills to their source.

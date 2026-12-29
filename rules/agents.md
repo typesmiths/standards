@@ -35,6 +35,13 @@ How coding agents work in a repository so changes iterate in seconds and several
 - **Inspect the running browser first on any UI, navigation or performance bug.** When the developer's local app is up, open it through browser DevTools before reading source files or `git log`: check Console exceptions, failed or slow Network requests, and click through the failing path live. Guessing from commits or probing HTTP endpoints from a shell script skips the reactive UI runtime, client auth and browser networking where UI bugs actually fail.
 - **Static checks do not prove reactive UI wiring works.** Typecheckers, template checkers and isolated unit tests pass even when a reactive effect loops infinitely on mount or a startup call fails with `403` in the browser. After changing stores, live subscriptions, routing or client startup, exercise the subscription inside a real reactive effect in a test ([UI](ui.md#tests-and-measures)) and verify in the live browser console across navigation that zero uncaught errors or failing background requests fire.
 
+## Issues and pull requests
+
+- **Write every issue around a clear objective from the user's perspective.** A user can be an operator, customer or developer. Avoid opening with internal class names or implementation plans before stating the user-visible outcome.
+  - **Bug:** state what the user does, what they see and what they expect — for example, _"User goes to page Y (or runs command Y) and sees X. Expected Z."_
+  - **Feature:** state the proposed change and how to observe its effect — for example, _"User goes to page X, clicks Y and sees Z."_
+- **Keep pull requests concise and link the issues.** One pull request may group several completed issues. State clearly what was done and how to verify it, and link the issues (`Fixes #...`) instead of repeating their full problem descriptions.
+
 ## Project guides and secrets
 
 - **[Change shared rules at their source](#changing-a-rule).** Project guides and skills link to the rule and supply local commands and domain details.
