@@ -14,6 +14,15 @@ How a web client is built so it grows the way the backend does: cut into the sam
 - **What the UI owns is the screen:** what is open, selected, sorted or filtered, drafts not yet saved, and checks on the shape of an input (filled in, a number). Business checks belong to the domain ([modules](modules.md#how-modules-meet)).
 - **An optimistic update is a guess.** The page may show the expected result at once, but the server's answer replaces it, and a failure rolls it back.
 
+## Keep a task in context
+
+Before designing an action, decide where the user expects to finish.
+
+- **Use a link for a destination.** A user choosing Settings from the main navigation expects a different page.
+- **Use a button for a task on this screen.** Editing settings while reviewing a report should open a dialog or drawer over the report. Keep the caller mounted, the navigation selection stable and the current record, filters and scroll position intact.
+- **Compose the same feature in either place.** The page and the dialog host one content component with the same state, validation, permissions and save path. The host owns navigation and dismissal. Keep related steps inside one dialog.
+- **Check the return path.** On narrow and wide screens, try Save, Cancel, Escape and Back. Return focus to the initiating control. A successful save refreshes the affected information in place. A failed save keeps the draft available for correction.
+
 ## Pages, stores and components
 
 The same split as a controller, a provider and the domain.
