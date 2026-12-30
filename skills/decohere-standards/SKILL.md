@@ -38,7 +38,7 @@ For UI runtime bugs, inspect the running browser's Console and Network first. Us
 
 `files-and-folders.md` holds the file roles (what `.model.ts`, `.const.ts` and `.store.ts` may hold), the ban on `utils` and helper files, and what belongs in `components/`. Splitting a component, extracting logic out of one, or creating any new file needs it, even when the task is "only UI".
 
-For UI design, implementation and review, start with **Compose screens from the theme** in `docs/standards/ui.md`. Map the screen to existing components. For each gap, decide whether to adapt the screen, change a shared default or extend the library. Check any local styling or interaction code for a specific constraint that justifies it.
+For UI design, implementation and review, read [Keep a task in context](../../rules/ui.md#keep-a-task-in-context) and **Compose screens from the theme** in `docs/standards/ui.md` before editing. Identify the caller, the destination or task, the reusable content and the expected return path. Map the screen to existing components. For each gap, decide whether to adapt the screen, change a shared default or extend the library. Check any local styling or interaction code for a specific constraint that justifies it.
 
 ## 3. Execute the fast loop (no exceptions)
 
