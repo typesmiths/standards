@@ -33,7 +33,7 @@ For UI runtime bugs, inspect the running browser's Console and Network first. Us
 | **Any slice that adds, splits, renames, or moves a file**       | also `docs/standards/files-and-folders.md`                                                                                 |
 | **Refactoring existing/legacy code**                            | `docs/standards/changing-code.md`                                                                                          |
 | **Need a concrete code pattern**                                | `docs/standards/samples.md`                                                                                                |
-| **Worktrees, manager-chat merge, dev ports, HMR, deploy**       | `docs/standards/agents.md`                                                                                                 |
+| **Worktrees, PRs, code review handoff, dev ports, HMR, deploy** | `docs/standards/agents.md`                                                                                                 |
 | **Quick pre-commit check**                                      | `docs/standards/dos-and-donts.md`                                                                                          |
 
 `files-and-folders.md` holds the file roles (what `.model.ts`, `.const.ts` and `.store.ts` may hold), the ban on `utils` and helper files, and what belongs in `components/`. Splitting a component, extracting logic out of one, or creating any new file needs it, even when the task is "only UI".
