@@ -41,6 +41,7 @@ How coding agents work in a repository so changes iterate in seconds and several
   - **Bug:** state what the user does, what they see and what they expect — for example, _"User goes to page Y (or runs command Y) and sees X. Expected Z."_
   - **Feature:** state the proposed change and how to observe its effect — for example, _"User goes to page X, clicks Y and sees Z."_
 - **Keep pull requests concise and link the issues.** One pull request may group several completed issues. State clearly what was done and how to verify it, and link the issues (`Fixes #...`) instead of repeating their full problem descriptions.
+- **Send larger, complex, or high-risk pull requests to a fresh agent chat for code review.** For multi-file features, architectural refactors, cross-module changes, or big bug fixes, open a draft pull request first and hand it off to a new, separate agent conversation (with no shared implementation context) to review the PR diff against the project's standards, module design, and tests. A fresh chat catches blind spots, shortcuts, and drift that the authoring session overlooks because of sunk context. Pass the PR URL or number, branch, and any relevant design docs or risk areas; address valid findings on the branch before marking the PR ready for the owner. If the environment cannot start a separate chat automatically, ask the owner to open one and provide a ready-to-paste review prompt with the PR link.
 
 ## Project guides and secrets
 

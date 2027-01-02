@@ -2,6 +2,8 @@
 
 ## 0.6.0
 
+- Minor — Require sending larger, complex, or high-risk pull requests to a fresh agent chat for independent [code review](rules/agents.md#issues-and-pull-requests) before marking them ready for the owner.
+
 - Minor — [Keep a task in context](rules/ui.md#keep-a-task-in-context) when composing a feature for both a page and a dialog. Check the return path before review.
 
 - Minor — Add [issue and pull request](rules/agents.md#issues-and-pull-requests) writing rules: state clear user-perspective objectives and observable outcomes in issues, and keep grouped pull requests concise by linking the issues instead of repeating their details.
