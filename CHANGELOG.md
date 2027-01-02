@@ -2,6 +2,8 @@
 
 ## 0.6.0
 
+- Minor — Require [persisted summaries and lazy-loaded child entities](rules/modules.md#reads-edits-and-migrations) so overview and active detail routes never pull or parse archived history or heavy child blobs.
+
 - Minor — [Keep a task in context](rules/ui.md#keep-a-task-in-context) when composing a feature for both a page and a dialog. Check the return path before review.
 
 - Minor — Add [issue and pull request](rules/agents.md#issues-and-pull-requests) writing rules: state clear user-perspective objectives and observable outcomes in issues, and keep grouped pull requests concise by linking the issues instead of repeating their details.
